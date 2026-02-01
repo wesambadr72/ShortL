@@ -12,6 +12,7 @@
   "license": "MIT",
   "description": "A simple URL shortener",
   "dependencies": {
+    "cors": "^2.8.6",
     "express": "^5.2.1",
     "nanoid": "^5.1.6"
   }

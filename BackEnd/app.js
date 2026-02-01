@@ -1,10 +1,15 @@
 const express = require('express');
 const {nanoid} = require('nanoid');
+const cors = require('cors');
+const path = require('path');
+
 
 const app = express();
 const port = 3000;
 
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "../FrontEnd")));
+app.use(cors());
 const urlDB = {};
 
 function isUrlValid(url) {
@@ -36,9 +41,7 @@ app.post("/api/shortL", (req, res) => {
 app.get("/api/:shortCode", (req, res) => {
     const {shortCode} = req.params;
     const urlData = urlDB[shortCode];
-    if(!urlData) {
-        return res.status(404).json({error: "Short URL not found"});
-    }
+    if(!urlData) return res.status(404).json({error: "Short URL not found"});
     urlData.clickCount++;
     res.status(302).redirect(urlData.url);
 })
