@@ -73,9 +73,6 @@ app.delete("/api/:shortCode", (req, res) => {
 app.get("/api/stats/:shortCode", (req, res) => {
     const {shortCode} = req.params;
     const urlData = urlDB[shortCode];
-    if(!urlData) {
-        return res.status(404).json({error: "Short URL not found"});
-    }
     res.status(200).json({
         shortCode,
         url: urlData.url,

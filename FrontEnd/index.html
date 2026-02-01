@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bitcount+Single:wght@100..900&display=swap" rel="stylesheet">
     <title>ShortL</title>
 </head>
 <body>
@@ -13,12 +16,12 @@
             <li><a href="#mainContainer">Home</a></li>
             <li><a href="#updateContainer">Update</a></li>
             <li><a href="#deleteContainer">Delete</a></li>
-            <li><a href="#statsContainer">Status</a></li> 
+            <li><a href="#statsContainer">Stats</a></li>
         </ul>
     </nav>
     <div class="container" id="mainContainer">
         <div class="card">
-            <h1>ShortL</h1> 
+            <h2>ShortL</h2>
             <p class="subtitle">Fast, Simple, and Secure URL Shortener</p>
             <form id="shortLForm">  
                 <input type="text" id="urlInput" placeholder="Paste your long link here..." required>
@@ -73,143 +76,6 @@
             </div>
         </div>
     </div>
-    <script>
-        const shortLForm = document.getElementById("shortLForm");
-        const urlInput = document.getElementById("urlInput");
-        const shortURL = document.getElementById("shortURL");
-        const resultContainer = document.getElementById("resultContainer");
-        const updateForm = document.getElementById("updateForm");
-        const updateShortCode = document.getElementById("updateShortCode");
-        const updateUrl = document.getElementById("updateUrl");
-        const updateResultContainer = document.getElementById("updateResultContainer");
-        const deleteForm = document.getElementById("deleteForm");
-        const deleteShortCode = document.getElementById("deleteShortCode");
-        const deleteResultContainer = document.getElementById("deleteResultContainer");
-        const deleteMessage = document.getElementById("deleteMessage");
-        const statsForm = document.getElementById("statsForm");
-        const statsShortCode = document.getElementById("statsShortCode");
-        const statsResultContainer = document.getElementById("statsResultContainer");
-        const statsMessage = document.getElementById("statsMessage");
-
-        shortLForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const url = urlInput.value;
-            
-            // Reset result UI
-            resultContainer.classList.remove("show", "error");
-            shortURL.innerHTML = "Processing...";
-            resultContainer.classList.add("show");
-
-            try {
-                const response = await fetch("/api/shortL", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({url}),
-                });
-                
-                const data = await response.json();
-                
-                if (response.ok) {
-                    shortURL.innerHTML = `Success! Your link: <a href="${data.url}" target="_blank">${data.url}</a>`;
-                } else {
-                    throw new Error(data.error || "Failed to shorten URL");
-                }
-            } catch (error) {
-                resultContainer.classList.add("error");
-                shortURL.textContent = error.message;
-            }
-        });
-        // Update Form Event Listener
-        updateForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const shortCode = updateShortCode.value;
-            const newUrl = updateUrl.value;
-            
-            // Reset result UI
-            updateResultContainer.classList.remove("show", "error");
-            updateShortURL.innerHTML = "Processing...";
-            updateResultContainer.classList.add("show");
-
-            try {
-                const response = await fetch(`/api/${shortCode}`, {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({shortCode, newUrl}),
-                });
-                
-                const data = await response.json();
-                
-                if (response.ok) {
-                    updateShortURL.innerHTML = `Success! Updated link: <a href="${data.url}" target="_blank">${data.url}</a>`;
-                } else {
-                    throw new Error(data.error || "Failed to update URL");
-                }
-            } catch (error) {
-                updateResultContainer.classList.add("error");
-                updateShortURL.textContent = error.message;
-            }
-        });
-        // Delete Form Event Listener
-        deleteForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const shortCode = deleteShortCode.value;
-            
-            // Reset result UI
-            deleteResultContainer.classList.remove("show", "error");
-            deleteMessage.innerHTML = "Processing...";
-            deleteResultContainer.classList.add("show");
-
-            try {
-                const response = await fetch(`/api/${shortCode}`, {
-                    method: "DELETE",
-                });
-                
-                const data = await response.json();
-                
-                if (response.ok) {
-                    deleteMessage.innerHTML = `Success! URL with code <strong>${shortCode}</strong> has been deleted.`;
-                } else {
-                    throw new Error(data.error || "Failed to delete URL");
-                }
-            } catch (error) {
-                deleteResultContainer.classList.add("error");
-                deleteMessage.textContent = error.message;
-            }
-        });
-        // Stats Form Event Listener
-        statsForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const shortCode = statsShortCode.value;
-            
-            // Reset result UI
-            statsResultContainer.classList.remove("show", "error");
-            statsMessage.innerHTML = "Processing...";
-            statsResultContainer.classList.add("show");
-
-            try {
-                const response = await fetch(`/api/stats/${shortCode}`);
-            
-                const data = await response.json();
-                
-                if (response.ok) {
-                    statsMessage.innerHTML = `
-                        <strong>Original URL:</strong> <a href="${data.url}" target="_blank">${data.url}</a><br>
-                        <strong>Clicks:</strong> ${data.clickCount}<br>
-                        <strong>Created:</strong> ${new Date(data.createdAt).toLocaleString()}
-                    `;
-                } else {
-                    throw new Error(data.error || "Failed to get URL stats");
-                }
-            } catch (error) {
-                statsResultContainer.classList.add("error");
-                statsMessage.textContent = error.message;
-            }
-        });
-        
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
